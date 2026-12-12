@@ -70,6 +70,53 @@ def sample_completion(model, prompt_ids, max_tokens, sampler, eos_ids):
     return out, truncated
 
 
+def sample_group(model, prompt_ids, G, max_tokens, temp, eos_ids, return_logprobs=False):
+    """Sample G completions for ONE prompt in a single batched decode.
+
+    All G sequences share the same prompt, so they stay aligned in length and
+    need no padding. Every step re-runs the model over the whole sequence so
+    far (prompt + generated tokens)
+
+    temp > 0 samples from softmax(logits / temp); temp == 0 is greedy.
+    Returns (completions, truncated_flags[, per-token logprobs at `temp`]).
+    Each completion includes its EOS token if one was emitted.
+    """
+    seqs = mx.broadcast_to(mx.array(prompt_ids)[None], (G, len(prompt_ids)))
+    logits = model(seqs)[:, -1, :].astype(mx.float32)
+
+    out = [[] for _ in range(G)]
+    lps = [[] for _ in range(G)]
+    done = [False] * G
+    for n in range(max_tokens):
+        if temp > 0:
+            scaled = logits / temp
+            tok = mx.random.categorical(scaled)
+        else:
+            scaled = logits
+            tok = mx.argmax(logits, axis=-1)
+        if return_logprobs:
+            lp = mx.take_along_axis(scaled, tok[:, None], axis=-1).squeeze(-1) \
+                - mx.logsumexp(scaled, axis=-1)
+            mx.eval(tok, lp)
+            lp = lp.tolist()
+        else:
+            mx.eval(tok)
+        for i, t in enumerate(tok.tolist()):
+            if not done[i]:
+                out[i].append(t)
+                if return_logprobs:
+                    lps[i].append(lp[i])
+                if t in eos_ids:
+                    done[i] = True
+        if all(done) or n == max_tokens - 1:
+            break
+        seqs = mx.concatenate([seqs, tok[:, None]], axis=1)
+        logits = model(seqs)[:, -1, :].astype(mx.float32)
+
+    truncated = [not d for d in done]  # never emitted EOS within max_tokens
+    return (out, truncated, lps) if return_logprobs else (out, truncated)
+
+
 def decode(tokenizer, ids, eos_ids):
     ids = [t for t in ids if t not in eos_ids]
     return tokenizer.decode(ids)
@@ -156,7 +203,6 @@ def main():
 
     from datasets import load_dataset
     from mlx_lm import load
-    from mlx_lm.sample_utils import make_sampler
     from mlx_lm.tuner.utils import linear_to_lora_layers
 
     random.seed(args.seed)
@@ -178,7 +224,6 @@ def main():
     print(f"trainable LoRA params: {n_train/1e6:.2f}M")
 
     eos_ids = get_eos_ids(tokenizer)
-    sampler = make_sampler(temp=args.temp)
     optimizer = optim.Adam(learning_rate=args.lr)
     loss_and_grad = nn.value_and_grad(model, grpo_loss)
 
@@ -215,11 +260,11 @@ def main():
 
             # --- rollouts (policy = current LoRA weights; fixed within the step) ---
             tg = time.time()
-            comps, rewards = [], []
-            for _ in range(G):
-                ids, trunc = sample_completion(model, prompt_ids, args.max_tokens, sampler, eos_ids)
+            comps, truncs = sample_group(
+                model, prompt_ids, G, args.max_tokens, args.temp, eos_ids)
+            rewards = []
+            for ids, trunc in zip(comps, truncs):
                 text = decode(tokenizer, ids, eos_ids)
-                comps.append(ids)
                 rewards.append(compute_reward(text, gold, args.reward))
                 lens_all.append(len(ids)); trunc_all.append(trunc)
             t_gen += time.time() - tg
