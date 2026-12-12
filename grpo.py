@@ -29,6 +29,7 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 from mlx.utils import tree_flatten, tree_map
+from mlx_lm.models.cache import make_prompt_cache
 
 from common import (
     REWARD_MODES, build_prompt, compute_reward, extract_strict, gold_answer,
@@ -74,15 +75,17 @@ def sample_group(model, prompt_ids, G, max_tokens, temp, eos_ids, return_logprob
     """Sample G completions for ONE prompt in a single batched decode.
 
     All G sequences share the same prompt, so they stay aligned in length and
-    need no padding. Every step re-runs the model over the whole sequence so
-    far (prompt + generated tokens)
+    need no padding. A KV cache means the prompt is processed once (prefill);
+    every later step feeds only the newest token and reuses the cached keys
+    and values of everything before it.
 
     temp > 0 samples from softmax(logits / temp); temp == 0 is greedy.
     Returns (completions, truncated_flags[, per-token logprobs at `temp`]).
     Each completion includes its EOS token if one was emitted.
     """
     seqs = mx.broadcast_to(mx.array(prompt_ids)[None], (G, len(prompt_ids)))
-    logits = model(seqs)[:, -1, :].astype(mx.float32)
+    cache = make_prompt_cache(model)
+    logits = model(seqs, cache=cache)[:, -1, :].astype(mx.float32)
 
     out = [[] for _ in range(G)]
     lps = [[] for _ in range(G)]
@@ -110,8 +113,7 @@ def sample_group(model, prompt_ids, G, max_tokens, temp, eos_ids, return_logprob
                     done[i] = True
         if all(done) or n == max_tokens - 1:
             break
-        seqs = mx.concatenate([seqs, tok[:, None]], axis=1)
-        logits = model(seqs)[:, -1, :].astype(mx.float32)
+        logits = model(tok[:, None], cache=cache)[:, -1, :].astype(mx.float32)
 
     truncated = [not d for d in done]  # never emitted EOS within max_tokens
     return (out, truncated, lps) if return_logprobs else (out, truncated)
