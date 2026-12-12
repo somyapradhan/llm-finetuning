@@ -1,5 +1,6 @@
-"""Baseline GSM8K evaluation with MLX: fixed prompt, greedy decoding,
-strict and lenient answer extraction.
+"""GSM8K evaluation with MLX: fixed prompt, greedy decoding, strict and
+lenient answer extraction. Prompt and extractors live in common.py (shared
+with the GRPO reward).
 
 Setup:
     pip install mlx-lm datasets
@@ -21,88 +22,17 @@ from pathlib import Path
 from datasets import load_dataset
 from mlx_lm import generate, load
 
-SYSTEM_PROMPT = (
-    "Please reason step by step, and put your final answer within \\boxed{}."
+from common import (
+    SYSTEM_PROMPT, build_prompt, extract_lenient, extract_strict, gold_answer,
+    is_correct, last_boxed,
 )
-
-
-# ---------- answer extraction ----------
-
-def normalize_number(s):
-    """Turn '1,234.50', '$12', '12.' or '\\text{18}' into a float, else None."""
-    if s is None:
-        return None
-    s = re.sub(r"\\text\{[^}]*\}", "", s)
-    s = s.replace(",", "").replace("$", "").replace("\\%", "").replace("%", "")
-    m = re.findall(r"-?\d+(?:\.\d+)?", s)
-    if not m:
-        return None
-    # if the boxed content holds several numbers, take the last one
-    try:
-        return float(m[-1])
-    except ValueError:
-        return None
-
-
-def last_boxed(text):
-    """Content of the last \\boxed{...}, handling nested braces. None if absent."""
-    idx = text.rfind("\\boxed{")
-    if idx == -1:
-        return None
-    i = idx + len("\\boxed{")
-    depth, start = 1, i
-    while i < len(text) and depth > 0:
-        if text[i] == "{":
-            depth += 1
-        elif text[i] == "}":
-            depth -= 1
-        i += 1
-    if depth != 0:
-        return None  # unterminated, usually a truncated generation
-    return text[start : i - 1]
-
-
-def last_number(text):
-    m = re.findall(r"-?\d[\d,]*(?:\.\d+)?", text)
-    return normalize_number(m[-1]) if m else None
-
-
-def extract_strict(text):
-    """Counts only if the required \\boxed{} format is present."""
-    return normalize_number(last_boxed(text))
-
-
-def extract_lenient(text):
-    """Boxed answer if present, otherwise the last number in the response."""
-    boxed = normalize_number(last_boxed(text))
-    return boxed if boxed is not None else last_number(text)
-
-
-def gold_answer(answer_field):
-    return normalize_number(answer_field.split("####")[-1])
-
-
-def is_correct(pred, gold):
-    return pred is not None and abs(pred - gold) < 1e-4
-
-
-# ---------- main ----------
-
-def build_prompt(tokenizer, question):
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": question},
-    ]
-    return tokenizer.apply_chat_template(
-        messages, tokenize=False, add_generation_prompt=True
-    )
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
-    ap.add_argument("--adapter", default=None, help="optional LoRA adapter path")
-    ap.add_argument("--max-tokens", type=int, default=512) # changed it from 400
+    ap.add_argument("--adapter", default=None, help="optional LoRA adapter dir")
+    ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--out", default="runs/base")
     args = ap.parse_args()
