@@ -12,6 +12,11 @@ Usage:
 
 Use the SAME prompt, max_tokens and decoding for every model you compare.
 Greedy decoding is mlx_lm's default (no sampler passed).
+
+Speed: --batch-size N decodes N problems at a time (batched greedy, ~10x faster).
+Batching changes floating-point numerics slightly, so a few greedy outputs can
+differ from the sequential run. Compare models only within ONE mode: re-run the
+baseline with the same --batch-size you use for the fine-tuned adapters.
 """
 import argparse
 import json
@@ -21,6 +26,8 @@ from pathlib import Path
 
 from datasets import load_dataset
 from mlx_lm import generate, load
+
+from rollout import get_eos_ids, sample_batch
 
 from common import (
     SYSTEM_PROMPT, build_prompt, extract_lenient, extract_strict, gold_answer,
@@ -34,6 +41,8 @@ def main():
     ap.add_argument("--adapter", default=None, help="optional LoRA adapter dir")
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--batch-size", type=int, default=0,
+                    help="problems decoded together (0 = one at a time, the original path)")
     ap.add_argument("--out", default="runs/base")
     args = ap.parse_args()
 
@@ -50,20 +59,37 @@ def main():
     total_tokens = 0
     start = time.time()
 
+    def responses():
+        """Yield (index, example, response text, token count, hit the cap?)."""
+        if args.batch_size <= 0:
+            for i, ex in enumerate(data):
+                prompt = build_prompt(tokenizer, ex["question"])
+                response = generate(
+                    model, tokenizer, prompt=prompt,
+                    max_tokens=args.max_tokens, verbose=False,
+                )
+                n_tok = len(tokenizer.encode(response))
+                yield i, ex, response, n_tok, n_tok >= args.max_tokens
+        else:
+            eos_ids = get_eos_ids(tokenizer)
+            for lo in range(0, n, args.batch_size):
+                batch = [data[i] for i in range(lo, min(lo + args.batch_size, n))]
+                prompts = [tokenizer.encode(build_prompt(tokenizer, ex["question"]))
+                           for ex in batch]
+                comps, truncs = sample_batch(
+                    model, prompts, 1, args.max_tokens, 0.0, eos_ids,
+                    max_batch_seqs=args.batch_size)
+                for k, (ex, group, tr) in enumerate(zip(batch, comps, truncs)):
+                    ids = [t for t in group[0] if t not in eos_ids]
+                    yield lo + k, ex, tokenizer.decode(ids), len(ids), tr[0]
+
     with open(out_dir / "samples.jsonl", "w") as f:
-        for i, ex in enumerate(data):
-            prompt = build_prompt(tokenizer, ex["question"])
-            response = generate(
-                model, tokenizer, prompt=prompt,
-                max_tokens=args.max_tokens, verbose=False,
-            )
-            n_tok = len(tokenizer.encode(response))
+        for i, ex, response, n_tok, hit_cap in responses():
             gold = gold_answer(ex["answer"])
             s_pred, l_pred = extract_strict(response), extract_lenient(response)
 
             s, l = is_correct(s_pred, gold), is_correct(l_pred, gold)
             has_fmt = last_boxed(response) is not None
-            hit_cap = n_tok >= args.max_tokens
 
             strict_ok += s
             lenient_ok += l
@@ -88,6 +114,7 @@ def main():
     summary = {
         "model": args.model, "adapter": args.adapter, "n": n,
         "max_tokens": args.max_tokens, "system_prompt": SYSTEM_PROMPT,
+        "batch_size": args.batch_size,
         "strict_acc": strict_ok / n, "lenient_acc": lenient_ok / n,
         "format_rate": formatted / n, "truncated_rate": truncated / n,
         "mean_response_tokens": total_tokens / n,

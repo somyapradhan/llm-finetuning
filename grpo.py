@@ -29,17 +29,13 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 from mlx.utils import tree_flatten, tree_map
-from mlx_lm.models.cache import make_prompt_cache
 
 from common import (
     REWARD_MODES, build_prompt, compute_reward, extract_strict, gold_answer,
     is_correct,
 )
 
-try:  # location differs across mlx-lm versions
-    from mlx_lm.generate import generate_step
-except ImportError:
-    from mlx_lm.utils import generate_step
+from rollout import get_eos_ids, sample_batch
 
 
 def clear_cache():
@@ -48,76 +44,7 @@ def clear_cache():
         fn()
 
 
-def get_eos_ids(tokenizer):
-    ids = getattr(tokenizer, "eos_token_ids", None)
-    if ids is None:
-        ids = {tokenizer.eos_token_id}
-    return set(ids)
-
-
 # ---------- rollouts ----------
-
-def sample_completion(model, prompt_ids, max_tokens, sampler, eos_ids):
-    """Sample one completion. Returns (token ids incl. EOS if emitted, truncated?)."""
-    out = []
-    for tok, _ in generate_step(
-        mx.array(prompt_ids), model, max_tokens=max_tokens, sampler=sampler
-    ):
-        t = int(tok)
-        out.append(t)
-        if t in eos_ids:
-            break
-    truncated = len(out) >= max_tokens and out[-1] not in eos_ids
-    return out, truncated
-
-
-def sample_group(model, prompt_ids, G, max_tokens, temp, eos_ids, return_logprobs=False):
-    """Sample G completions for ONE prompt in a single batched decode.
-
-    All G sequences share the same prompt, so they stay aligned in length and
-    need no padding. A KV cache means the prompt is processed once (prefill);
-    every later step feeds only the newest token and reuses the cached keys
-    and values of everything before it.
-
-    temp > 0 samples from softmax(logits / temp); temp == 0 is greedy.
-    Returns (completions, truncated_flags[, per-token logprobs at `temp`]).
-    Each completion includes its EOS token if one was emitted.
-    """
-    seqs = mx.broadcast_to(mx.array(prompt_ids)[None], (G, len(prompt_ids)))
-    cache = make_prompt_cache(model)
-    logits = model(seqs, cache=cache)[:, -1, :].astype(mx.float32)
-
-    out = [[] for _ in range(G)]
-    lps = [[] for _ in range(G)]
-    done = [False] * G
-    for n in range(max_tokens):
-        if temp > 0:
-            scaled = logits / temp
-            tok = mx.random.categorical(scaled)
-        else:
-            scaled = logits
-            tok = mx.argmax(logits, axis=-1)
-        if return_logprobs:
-            lp = mx.take_along_axis(scaled, tok[:, None], axis=-1).squeeze(-1) \
-                - mx.logsumexp(scaled, axis=-1)
-            mx.eval(tok, lp)
-            lp = lp.tolist()
-        else:
-            mx.eval(tok)
-        for i, t in enumerate(tok.tolist()):
-            if not done[i]:
-                out[i].append(t)
-                if return_logprobs:
-                    lps[i].append(lp[i])
-                if t in eos_ids:
-                    done[i] = True
-        if all(done) or n == max_tokens - 1:
-            break
-        logits = model(tok[:, None], cache=cache)[:, -1, :].astype(mx.float32)
-
-    truncated = [not d for d in done]  # never emitted EOS within max_tokens
-    return (out, truncated, lps) if return_logprobs else (out, truncated)
-
 
 def decode(tokenizer, ids, eos_ids):
     ids = [t for t in ids if t not in eos_ids]
@@ -152,14 +79,18 @@ def grpo_loss(model, prompt_ids, completion_ids, adv, ref_lp, beta, temp, weight
 
 # ---------- evaluation on held-out TRAIN problems (never the test set) ----------
 
-def greedy_eval(model, tokenizer, examples, max_tokens, eos_ids):
+def greedy_eval(model, tokenizer, examples, max_tokens, eos_ids, chunk=50):
+    """Greedy accuracy on `examples`, generated in batches of `chunk` prompts."""
     correct, toks = 0, 0
-    for ex in examples:
-        p_ids = tokenizer.encode(build_prompt(tokenizer, ex["question"]))
-        out, _ = sample_completion(model, p_ids, max_tokens, None, eos_ids)  # greedy
-        text = decode(tokenizer, out, eos_ids)
-        correct += is_correct(extract_strict(text), gold_answer(ex["answer"]))
-        toks += len(out)
+    for i in range(0, len(examples), chunk):
+        batch = examples[i:i + chunk]
+        prompts = [tokenizer.encode(build_prompt(tokenizer, ex["question"])) for ex in batch]
+        comps, _ = sample_batch(model, prompts, 1, max_tokens, 0.0, eos_ids)
+        for ex, group in zip(batch, comps):
+            ids = group[0]
+            text = decode(tokenizer, ids, eos_ids)
+            correct += is_correct(extract_strict(text), gold_answer(ex["answer"]))
+            toks += len(ids)
     return correct / len(examples), toks / len(examples)
 
 
@@ -190,17 +121,21 @@ def main():
     ap.add_argument("--group-size", type=int, default=8)
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--temp", type=float, default=0.8)
-    ap.add_argument("--lr", type=float, default=2e-5)
-    ap.add_argument("--beta", type=float, default=0.02, help="KL penalty weight")
+    ap.add_argument("--lr", type=float, default=3e-6)
+    ap.add_argument("--beta", type=float, default=0.05, help="KL penalty weight")
     ap.add_argument("--rank", type=int, default=8)
     ap.add_argument("--scale", type=float, default=20.0)
     ap.add_argument("--max-grad-norm", type=float, default=1.0)
     ap.add_argument("--reward", choices=REWARD_MODES, default="correct")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--split-seed", type=int, default=0,
+                    help="seed for the train/validation split; keep fixed across training seeds")
     ap.add_argument("--val-size", type=int, default=200)
     ap.add_argument("--eval-every", type=int, default=25, help="0 disables")
     ap.add_argument("--eval-n", type=int, default=100)
     ap.add_argument("--save-every", type=int, default=50)
+    ap.add_argument("--max-batch-seqs", type=int, default=256,
+                    help="max sequences decoded together (bounds memory); P*G above this is chunked")
     args = ap.parse_args()
 
     from datasets import load_dataset
@@ -230,7 +165,7 @@ def main():
     loss_and_grad = nn.value_and_grad(model, grpo_loss)
 
     # train / held-out split from the GSM8K TRAIN set (test set stays untouched)
-    data = load_dataset("openai/gsm8k", "main", split="train").shuffle(seed=args.seed)
+    data = load_dataset("openai/gsm8k", "main", split="train").shuffle(seed=args.split_seed)
     val = data.select(range(args.val_size))
     train = data.select(range(args.val_size, len(data)))
     val_examples = [val[i] for i in range(min(args.eval_n, len(val)))]
@@ -255,21 +190,24 @@ def main():
         acc_grads, kl_vals, loss_vals = None, [], []
         t_gen = t_train = 0.0
 
-        for k in range(P):
-            ex = train[((step - 1) * P + k) % len(train)]
-            gold = gold_answer(ex["answer"])
-            prompt_ids = tokenizer.encode(build_prompt(tokenizer, ex["question"]))
+        batch = [train[((step - 1) * P + k) % len(train)] for k in range(P)]
+        prompts = [tokenizer.encode(build_prompt(tokenizer, ex["question"])) for ex in batch]
 
-            # --- rollouts (policy = current LoRA weights; fixed within the step) ---
-            tg = time.time()
-            comps, truncs = sample_group(
-                model, prompt_ids, G, args.max_tokens, args.temp, eos_ids)
+        # --- rollouts: all P prompts x G samples in one batched decode ---
+        # (policy = current LoRA weights; fixed within the step)
+        tg = time.time()
+        comps_all, truncs_all = sample_batch(
+            model, prompts, G, args.max_tokens, args.temp, eos_ids,
+            max_batch_seqs=args.max_batch_seqs)
+        t_gen += time.time() - tg
+
+        for ex, prompt_ids, comps, truncs in zip(batch, prompts, comps_all, truncs_all):
+            gold = gold_answer(ex["answer"])
             rewards = []
             for ids, trunc in zip(comps, truncs):
                 text = decode(tokenizer, ids, eos_ids)
                 rewards.append(compute_reward(text, gold, args.reward))
                 lens_all.append(len(ids)); trunc_all.append(trunc)
-            t_gen += time.time() - tg
             rewards_all += rewards
             groups_total += 1
 
