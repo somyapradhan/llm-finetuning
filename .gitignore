@@ -2,3 +2,13 @@ __pycache__
 runs
 doc.md
 dump.docx
+runs/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ruff_cache/
+.DS_Store
+notes/
+*.docx
+legacy/

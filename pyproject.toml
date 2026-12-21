@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlft"
+version = "0.1.0"
+description = "GRPO and rejection-sampling fine-tuning of small LLMs on Apple silicon with MLX"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mlx",
+    "mlx-lm",
+    "datasets",
+    "numpy",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
