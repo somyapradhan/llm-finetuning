@@ -1,0 +1,315 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2546.63it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32/4800] sampled, running accuracy 0.590, 17s
+[64/4800] sampled, running accuracy 0.604, 32s
+[96/4800] sampled, running accuracy 0.577, 48s
+[128/4800] sampled, running accuracy 0.535, 64s
+[160/4800] sampled, running accuracy 0.500, 80s
+[192/4800] sampled, running accuracy 0.482, 95s
+[224/4800] sampled, running accuracy 0.487, 111s
+[256/4800] sampled, running accuracy 0.489, 126s
+[288/4800] sampled, running accuracy 0.493, 142s
+[320/4800] sampled, running accuracy 0.479, 159s
+[352/4800] sampled, running accuracy 0.467, 177s
+[384/4800] sampled, running accuracy 0.476, 192s
+[416/4800] sampled, running accuracy 0.464, 208s
+[448/4800] sampled, running accuracy 0.466, 224s
+[480/4800] sampled, running accuracy 0.474, 240s
+[512/4800] sampled, running accuracy 0.476, 256s
+[544/4800] sampled, running accuracy 0.473, 273s
+[576/4800] sampled, running accuracy 0.472, 290s
+[608/4800] sampled, running accuracy 0.475, 307s
+[640/4800] sampled, running accuracy 0.475, 321s
+[672/4800] sampled, running accuracy 0.478, 337s
+[704/4800] sampled, running accuracy 0.477, 352s
+[736/4800] sampled, running accuracy 0.477, 369s
+[768/4800] sampled, running accuracy 0.479, 385s
+[800/4800] sampled, running accuracy 0.481, 400s
+[832/4800] sampled, running accuracy 0.485, 416s
+[864/4800] sampled, running accuracy 0.488, 431s
+[896/4800] sampled, running accuracy 0.491, 447s
+[928/4800] sampled, running accuracy 0.490, 466s
+[960/4800] sampled, running accuracy 0.490, 482s
+[992/4800] sampled, running accuracy 0.495, 497s
+[1024/4800] sampled, running accuracy 0.496, 512s
+[1056/4800] sampled, running accuracy 0.500, 528s
+[1088/4800] sampled, running accuracy 0.501, 542s
+[1120/4800] sampled, running accuracy 0.497, 558s
+[1152/4800] sampled, running accuracy 0.498, 573s
+[1184/4800] sampled, running accuracy 0.498, 590s
+[1216/4800] sampled, running accuracy 0.497, 606s
+[1248/4800] sampled, running accuracy 0.496, 621s
+[1280/4800] sampled, running accuracy 0.498, 636s
+[1312/4800] sampled, running accuracy 0.498, 651s
+[1344/4800] sampled, running accuracy 0.499, 667s
+[1376/4800] sampled, running accuracy 0.499, 683s
+[1408/4800] sampled, running accuracy 0.500, 698s
+[1440/4800] sampled, running accuracy 0.500, 713s
+[1472/4800] sampled, running accuracy 0.500, 730s
+[1504/4800] sampled, running accuracy 0.501, 747s
+[1536/4800] sampled, running accuracy 0.501, 763s
+[1568/4800] sampled, running accuracy 0.500, 778s
+[1600/4800] sampled, running accuracy 0.500, 794s
+[1632/4800] sampled, running accuracy 0.501, 810s
+[1664/4800] sampled, running accuracy 0.501, 826s
+[1696/4800] sampled, running accuracy 0.501, 842s
+[1728/4800] sampled, running accuracy 0.502, 856s
+[1760/4800] sampled, running accuracy 0.501, 872s
+[1792/4800] sampled, running accuracy 0.502, 889s
+[1824/4800] sampled, running accuracy 0.503, 904s
+[1856/4800] sampled, running accuracy 0.504, 921s
+[1888/4800] sampled, running accuracy 0.505, 936s
+[1920/4800] sampled, running accuracy 0.506, 951s
+[1952/4800] sampled, running accuracy 0.505, 966s
+[1984/4800] sampled, running accuracy 0.506, 981s
+[2016/4800] sampled, running accuracy 0.506, 997s
+[2048/4800] sampled, running accuracy 0.506, 1012s
+[2080/4800] sampled, running accuracy 0.505, 1027s
+[2112/4800] sampled, running accuracy 0.504, 1043s
+[2144/4800] sampled, running accuracy 0.504, 1059s
+[2176/4800] sampled, running accuracy 0.505, 1073s
+[2208/4800] sampled, running accuracy 0.506, 1089s
+[2240/4800] sampled, running accuracy 0.506, 1105s
+[2272/4800] sampled, running accuracy 0.505, 1122s
+[2304/4800] sampled, running accuracy 0.506, 1136s
+[2336/4800] sampled, running accuracy 0.508, 1150s
+[2368/4800] sampled, running accuracy 0.509, 1163s
+[2400/4800] sampled, running accuracy 0.510, 1179s
+[2432/4800] sampled, running accuracy 0.509, 1195s
+[2464/4800] sampled, running accuracy 0.510, 1211s
+[2496/4800] sampled, running accuracy 0.510, 1227s
+[2528/4800] sampled, running accuracy 0.510, 1243s
+[2560/4800] sampled, running accuracy 0.510, 1258s
+[2592/4800] sampled, running accuracy 0.511, 1272s
+[2624/4800] sampled, running accuracy 0.511, 1288s
+[2656/4800] sampled, running accuracy 0.512, 1304s
+[2688/4800] sampled, running accuracy 0.512, 1319s
+[2720/4800] sampled, running accuracy 0.512, 1335s
+[2752/4800] sampled, running accuracy 0.511, 1353s
+[2784/4800] sampled, running accuracy 0.510, 1369s
+[2816/4800] sampled, running accuracy 0.511, 1385s
+[2848/4800] sampled, running accuracy 0.511, 1401s
+[2880/4800] sampled, running accuracy 0.511, 1417s
+[2912/4800] sampled, running accuracy 0.512, 1432s
+[2944/4800] sampled, running accuracy 0.511, 1449s
+[2976/4800] sampled, running accuracy 0.511, 1465s
+[3008/4800] sampled, running accuracy 0.512, 1480s
+[3040/4800] sampled, running accuracy 0.512, 1495s
+[3072/4800] sampled, running accuracy 0.512, 1509s
+[3104/4800] sampled, running accuracy 0.513, 1524s
+[3136/4800] sampled, running accuracy 0.513, 1542s
+[3168/4800] sampled, running accuracy 0.513, 1556s
+[3200/4800] sampled, running accuracy 0.513, 1572s
+[3232/4800] sampled, running accuracy 0.515, 1586s
+[3264/4800] sampled, running accuracy 0.515, 1601s
+[3296/4800] sampled, running accuracy 0.515, 1618s
+[3328/4800] sampled, running accuracy 0.515, 1632s
+[3360/4800] sampled, running accuracy 0.515, 1648s
+[3392/4800] sampled, running accuracy 0.514, 1665s
+[3424/4800] sampled, running accuracy 0.514, 1681s
+[3456/4800] sampled, running accuracy 0.515, 1696s
+[3488/4800] sampled, running accuracy 0.514, 1712s
+[3520/4800] sampled, running accuracy 0.514, 1728s
+[3552/4800] sampled, running accuracy 0.514, 1744s
+[3584/4800] sampled, running accuracy 0.515, 1760s
+[3616/4800] sampled, running accuracy 0.515, 1777s
+[3648/4800] sampled, running accuracy 0.515, 1792s
+[3680/4800] sampled, running accuracy 0.515, 1809s
+[3712/4800] sampled, running accuracy 0.514, 1825s
+[3744/4800] sampled, running accuracy 0.514, 1840s
+[3776/4800] sampled, running accuracy 0.515, 1856s
+[3808/4800] sampled, running accuracy 0.515, 1871s
+[3840/4800] sampled, running accuracy 0.515, 1887s
+[3872/4800] sampled, running accuracy 0.516, 1901s
+[3904/4800] sampled, running accuracy 0.516, 1917s
+[3936/4800] sampled, running accuracy 0.516, 1933s
+[3968/4800] sampled, running accuracy 0.516, 1949s
+[4000/4800] sampled, running accuracy 0.516, 1965s
+[4032/4800] sampled, running accuracy 0.516, 1980s
+[4064/4800] sampled, running accuracy 0.516, 1997s
+[4096/4800] sampled, running accuracy 0.516, 2014s
+[4128/4800] sampled, running accuracy 0.516, 2030s
+[4160/4800] sampled, running accuracy 0.515, 2046s
+[4192/4800] sampled, running accuracy 0.515, 2062s
+[4224/4800] sampled, running accuracy 0.515, 2078s
+[4256/4800] sampled, running accuracy 0.516, 2094s
+[4288/4800] sampled, running accuracy 0.515, 2110s
+[4320/4800] sampled, running accuracy 0.516, 2126s
+[4352/4800] sampled, running accuracy 0.516, 2141s
+[4384/4800] sampled, running accuracy 0.515, 2158s
+[4416/4800] sampled, running accuracy 0.515, 2174s
+[4448/4800] sampled, running accuracy 0.516, 2189s
+[4480/4800] sampled, running accuracy 0.516, 2205s
+[4512/4800] sampled, running accuracy 0.516, 2220s
+[4544/4800] sampled, running accuracy 0.516, 2237s
+[4576/4800] sampled, running accuracy 0.516, 2252s
+[4608/4800] sampled, running accuracy 0.516, 2268s
+[4640/4800] sampled, running accuracy 0.517, 2283s
+[4672/4800] sampled, running accuracy 0.517, 2298s
+[4704/4800] sampled, running accuracy 0.516, 2313s
+[4736/4800] sampled, running accuracy 0.516, 2329s
+[4768/4800] sampled, running accuracy 0.516, 2345s
+[4800/4800] sampled, running accuracy 0.515, 2362s
+sampling done: 38400 samples, 19795 correct (0.515)
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1687.46it/s]
+SFT set: 13779 samples from 4112 prompts (max 4 distinct correct per prompt)
+trainable LoRA params: 4.40M
+430 optimizer steps of 32 samples
+  [eval step 0] val_acc=0.648 mean_tokens=295
+step 10/430 loss=0.1639 gnorm=2.42 0.7 min
+step 20/430 loss=0.1604 gnorm=2.33 1.3 min
+step 30/430 loss=0.1359 gnorm=1.66 1.9 min
+step 40/430 loss=0.1314 gnorm=1.95 2.5 min
+step 50/430 loss=0.1318 gnorm=1.60 3.1 min
+step 60/430 loss=0.1647 gnorm=1.86 3.6 min
+step 70/430 loss=0.1345 gnorm=1.60 4.2 min
+step 80/430 loss=0.1283 gnorm=1.53 4.8 min
+step 90/430 loss=0.1219 gnorm=1.46 5.4 min
+step 100/430 loss=0.1307 gnorm=1.54 6.1 min
+  [eval step 100] val_acc=0.638 mean_tokens=297
+step 110/430 loss=0.1421 gnorm=1.74 8.1 min
+step 120/430 loss=0.1531 gnorm=1.66 8.8 min
+step 130/430 loss=0.1192 gnorm=1.49 9.4 min
+step 140/430 loss=0.1503 gnorm=1.61 10.0 min
+step 150/430 loss=0.1359 gnorm=1.57 10.6 min
+step 160/430 loss=0.1297 gnorm=1.51 11.2 min
+step 170/430 loss=0.1272 gnorm=1.48 11.8 min
+step 180/430 loss=0.1315 gnorm=1.50 12.4 min
+step 190/430 loss=0.1475 gnorm=1.59 13.0 min
+step 200/430 loss=0.1458 gnorm=1.53 13.6 min
+  [eval step 200] val_acc=0.630 mean_tokens=296
+step 210/430 loss=0.1306 gnorm=1.55 15.6 min
+step 220/430 loss=0.1297 gnorm=1.41 16.2 min
+step 230/430 loss=0.1211 gnorm=1.47 16.8 min
+step 240/430 loss=0.1479 gnorm=1.70 17.3 min
+step 250/430 loss=0.1208 gnorm=1.40 17.9 min
+step 260/430 loss=0.1362 gnorm=1.39 18.5 min
+step 270/430 loss=0.1361 gnorm=1.40 19.1 min
+step 280/430 loss=0.1097 gnorm=1.31 19.7 min
+step 290/430 loss=0.1235 gnorm=1.50 20.3 min
+step 300/430 loss=0.1256 gnorm=1.35 20.8 min
+  [eval step 300] val_acc=0.648 mean_tokens=294
+step 310/430 loss=0.1304 gnorm=1.46 22.8 min
+step 320/430 loss=0.1142 gnorm=1.42 23.4 min
+step 330/430 loss=0.1495 gnorm=1.50 24.0 min
+step 340/430 loss=0.1428 gnorm=1.36 24.6 min
+step 350/430 loss=0.1255 gnorm=1.36 25.1 min
+step 360/430 loss=0.1247 gnorm=1.37 25.7 min
+step 370/430 loss=0.1292 gnorm=1.46 26.3 min
+step 380/430 loss=0.1236 gnorm=1.40 26.9 min
+step 390/430 loss=0.1230 gnorm=1.43 27.5 min
+step 400/430 loss=0.1348 gnorm=1.57 28.1 min
+  [eval step 400] val_acc=0.684 mean_tokens=293
+step 410/430 loss=0.1250 gnorm=1.41 30.1 min
+step 420/430 loss=0.1255 gnorm=1.34 30.6 min
+step 430/430 loss=0.1488 gnorm=1.49 31.2 min
+done in 31.2 min -> runs/rft_s0/adapter
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1636.21it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[25/1319] strict=0.360 lenient=0.360 0.3s/sample
+[50/1319] strict=0.420 lenient=0.420 0.2s/sample
+[75/1319] strict=0.427 lenient=0.427 0.2s/sample
+[100/1319] strict=0.460 lenient=0.460 0.2s/sample
+[125/1319] strict=0.456 lenient=0.456 0.1s/sample
+[150/1319] strict=0.480 lenient=0.480 0.2s/sample
+[175/1319] strict=0.491 lenient=0.491 0.1s/sample
+[200/1319] strict=0.480 lenient=0.480 0.2s/sample
+[225/1319] strict=0.498 lenient=0.498 0.2s/sample
+[250/1319] strict=0.500 lenient=0.500 0.1s/sample
+[275/1319] strict=0.502 lenient=0.502 0.2s/sample
+[300/1319] strict=0.503 lenient=0.503 0.1s/sample
+[325/1319] strict=0.495 lenient=0.495 0.2s/sample
+[350/1319] strict=0.503 lenient=0.503 0.1s/sample
+[375/1319] strict=0.496 lenient=0.496 0.1s/sample
+[400/1319] strict=0.492 lenient=0.492 0.2s/sample
+[425/1319] strict=0.485 lenient=0.485 0.1s/sample
+[450/1319] strict=0.498 lenient=0.498 0.2s/sample
+[475/1319] strict=0.507 lenient=0.507 0.1s/sample
+[500/1319] strict=0.516 lenient=0.516 0.1s/sample
+[525/1319] strict=0.518 lenient=0.518 0.1s/sample
+[550/1319] strict=0.513 lenient=0.513 0.1s/sample
+[575/1319] strict=0.515 lenient=0.517 0.1s/sample
+[600/1319] strict=0.510 lenient=0.513 0.1s/sample
+[625/1319] strict=0.504 lenient=0.507 0.1s/sample
+[650/1319] strict=0.503 lenient=0.506 0.1s/sample
+[675/1319] strict=0.508 lenient=0.511 0.1s/sample
+[700/1319] strict=0.507 lenient=0.510 0.1s/sample
+[725/1319] strict=0.510 lenient=0.513 0.1s/sample
+[750/1319] strict=0.515 lenient=0.517 0.1s/sample
+[775/1319] strict=0.514 lenient=0.516 0.1s/sample
+[800/1319] strict=0.510 lenient=0.514 0.1s/sample
+[825/1319] strict=0.509 lenient=0.513 0.1s/sample
+[850/1319] strict=0.511 lenient=0.514 0.1s/sample
+[875/1319] strict=0.517 lenient=0.520 0.1s/sample
+[900/1319] strict=0.522 lenient=0.526 0.1s/sample
+[925/1319] strict=0.528 lenient=0.531 0.1s/sample
+[950/1319] strict=0.526 lenient=0.529 0.1s/sample
+[975/1319] strict=0.524 lenient=0.527 0.1s/sample
+[1000/1319] strict=0.522 lenient=0.525 0.1s/sample
+[1025/1319] strict=0.520 lenient=0.523 0.1s/sample
+[1050/1319] strict=0.515 lenient=0.518 0.1s/sample
+[1075/1319] strict=0.515 lenient=0.518 0.1s/sample
+[1100/1319] strict=0.514 lenient=0.516 0.1s/sample
+[1125/1319] strict=0.516 lenient=0.519 0.1s/sample
+[1150/1319] strict=0.514 lenient=0.517 0.1s/sample
+[1175/1319] strict=0.516 lenient=0.518 0.1s/sample
+[1200/1319] strict=0.514 lenient=0.517 0.1s/sample
+[1225/1319] strict=0.516 lenient=0.518 0.1s/sample
+[1250/1319] strict=0.516 lenient=0.518 0.1s/sample
+[1275/1319] strict=0.516 lenient=0.518 0.1s/sample
+[1300/1319] strict=0.517 lenient=0.519 0.1s/sample
+[1319/1319] strict=0.517 lenient=0.519 0.1s/sample
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "runs/rft_s0/adapter",
+  "n": 1319,
+  "max_tokens": 512,
+  "system_prompt": "Please reason step by step, and put your final answer within \\boxed{}.",
+  "batch_size": 64,
+  "strict_acc": 0.5170583775587566,
+  "lenient_acc": 0.5193328278999242,
+  "format_rate": 0.9658832448824868,
+  "truncated_rate": 0.03335860500379075,
+  "mean_response_tokens": 302.73540561031086,
+  "wall_clock_s": 182.38184690475464
+}
+baseline: runs/base_batched
+other   : runs/rft_s0/eval
+
+--- strict_correct ---
+problems            : 1319
+baseline accuracy   : 0.4769   (629/1319)
+other accuracy      : 0.5171   (682/1319)
+difference          : +4.02 points   95% CI [+1.67, +6.37]
+fixed / broken      : 150 problems fixed, 97 broken   (exact McNemar p = 0.0009)
+verdict             : significant at 5%
+
+--- lenient_correct ---
+problems            : 1319
+baseline accuracy   : 0.4845   (639/1319)
+other accuracy      : 0.5193   (685/1319)
+difference          : +3.49 points   95% CI [+1.14, +5.76]
+fixed / broken      : 146 problems fixed, 100 broken   (exact McNemar p = 0.0040)
+verdict             : significant at 5%
+
+saved -> runs/rft_s0/eval/comparison.json
+baseline: runs/grpo_v2_p32_s0/eval
+other   : runs/rft_s0/eval
+
+--- strict_correct ---
+problems            : 1319
+baseline accuracy   : 0.5322   (702/1319)
+other accuracy      : 0.5171   (682/1319)
+difference          : -1.52 points   95% CI [-3.94, +0.99]
+fixed / broken      : 128 problems fixed, 148 broken   (exact McNemar p = 0.2527)
+verdict             : NOT significant at 5%
+
+--- lenient_correct ---
+problems            : 1319
+baseline accuracy   : 0.5368   (708/1319)
+other accuracy      : 0.5193   (685/1319)
+difference          : -1.74 points   95% CI [-4.25, +0.76]
+fixed / broken      : 129 problems fixed, 152 broken   (exact McNemar p = 0.1893)
+verdict             : NOT significant at 5%
+
+saved -> runs/rft_s0/eval/comparison.json

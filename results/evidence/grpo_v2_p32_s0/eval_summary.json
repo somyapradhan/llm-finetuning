@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "runs/grpo_v2_p32_s0/adapter",
+  "n": 1319,
+  "max_tokens": 512,
+  "system_prompt": "Please reason step by step, and put your final answer within \\boxed{}.",
+  "batch_size": 64,
+  "strict_acc": 0.5322213798332069,
+  "lenient_acc": 0.5367702805155421,
+  "format_rate": 0.9567854435178166,
+  "truncated_rate": 0.04700530705079606,
+  "mean_response_tokens": 311.16982562547383,
+  "wall_clock_s": 195.25657606124878
+}

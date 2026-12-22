@@ -1,0 +1,30 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": null,
+  "n": 500,
+  "k": 8,
+  "temp": 0.8,
+  "greedy_acc": 0.646,
+  "sampled_acc": 0.5275,
+  "maj@8": 0.73,
+  "pass@8": 0.896,
+  "maj_minus_greedy": 0.08399999999999996,
+  "frac_never_solved": 0.104,
+  "frac_always_solved": 0.124,
+  "frac_informative": 0.772,
+  "format_rate": 0.88825,
+  "truncated_rate": 0.04075,
+  "mean_sample_tokens": 299.9835,
+  "pass_count_hist": {
+    "0": 52,
+    "1": 60,
+    "2": 42,
+    "3": 56,
+    "4": 44,
+    "5": 51,
+    "6": 60,
+    "7": 73,
+    "8": 62
+  },
+  "wall_clock_s": 285.30154395103455
+}

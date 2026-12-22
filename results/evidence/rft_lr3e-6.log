@@ -1,0 +1,163 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3330.32it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+SFT set: 13779 samples from 4112 prompts (max 4 distinct correct per prompt)
+trainable LoRA params: 4.40M
+430 optimizer steps of 32 samples
+  [eval step 0] val_acc=0.648 mean_tokens=295
+step 10/430 loss=0.1510 gnorm=2.19 0.7 min
+step 20/430 loss=0.1422 gnorm=2.28 1.3 min
+step 30/430 loss=0.1278 gnorm=2.04 1.9 min
+step 40/430 loss=0.1223 gnorm=2.09 2.5 min
+step 50/430 loss=0.1234 gnorm=1.96 3.1 min
+step 60/430 loss=0.1547 gnorm=2.10 3.7 min
+step 70/430 loss=0.1286 gnorm=1.97 4.3 min
+step 80/430 loss=0.1209 gnorm=1.83 4.9 min
+step 90/430 loss=0.1150 gnorm=1.85 5.6 min
+step 100/430 loss=0.1247 gnorm=1.88 6.2 min
+  [eval step 100] val_acc=0.658 mean_tokens=293
+step 110/430 loss=0.1367 gnorm=2.06 8.2 min
+step 120/430 loss=0.1474 gnorm=2.10 8.8 min
+step 130/430 loss=0.1139 gnorm=1.78 9.4 min
+step 140/430 loss=0.1436 gnorm=1.99 10.1 min
+step 150/430 loss=0.1315 gnorm=2.03 10.7 min
+step 160/430 loss=0.1241 gnorm=1.91 11.3 min
+step 170/430 loss=0.1219 gnorm=1.87 11.9 min
+step 180/430 loss=0.1276 gnorm=1.92 12.5 min
+step 190/430 loss=0.1401 gnorm=1.97 13.2 min
+step 200/430 loss=0.1403 gnorm=1.94 13.8 min
+  [eval step 200] val_acc=0.662 mean_tokens=299
+step 210/430 loss=0.1247 gnorm=1.96 15.9 min
+step 220/430 loss=0.1257 gnorm=1.78 16.5 min
+step 230/430 loss=0.1161 gnorm=1.87 17.1 min
+step 240/430 loss=0.1444 gnorm=2.14 17.7 min
+step 250/430 loss=0.1154 gnorm=1.62 18.3 min
+step 260/430 loss=0.1303 gnorm=1.79 18.9 min
+step 270/430 loss=0.1311 gnorm=1.79 19.6 min
+step 280/430 loss=0.1067 gnorm=1.70 20.2 min
+step 290/430 loss=0.1177 gnorm=1.90 20.8 min
+step 300/430 loss=0.1211 gnorm=1.74 21.4 min
+  [eval step 300] val_acc=0.654 mean_tokens=295
+step 310/430 loss=0.1263 gnorm=1.86 23.5 min
+step 320/430 loss=0.1103 gnorm=1.79 24.1 min
+step 330/430 loss=0.1461 gnorm=1.89 24.7 min
+step 340/430 loss=0.1385 gnorm=1.76 25.3 min
+step 350/430 loss=0.1210 gnorm=1.70 25.9 min
+step 360/430 loss=0.1220 gnorm=1.77 26.5 min
+step 370/430 loss=0.1248 gnorm=1.83 27.1 min
+step 380/430 loss=0.1207 gnorm=1.77 27.7 min
+step 390/430 loss=0.1201 gnorm=1.88 28.3 min
+step 400/430 loss=0.1290 gnorm=1.97 28.9 min
+  [eval step 400] val_acc=0.690 mean_tokens=296
+step 410/430 loss=0.1221 gnorm=1.84 30.9 min
+step 420/430 loss=0.1218 gnorm=1.71 31.5 min
+step 430/430 loss=0.1443 gnorm=1.91 32.1 min
+done in 32.1 min -> runs/rft_lr3e-6_s0/adapter
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2159.15it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[25/1319] strict=0.440 lenient=0.440 0.3s/sample
+[50/1319] strict=0.480 lenient=0.500 0.2s/sample
+[75/1319] strict=0.467 lenient=0.480 0.2s/sample
+[100/1319] strict=0.470 lenient=0.480 0.2s/sample
+[125/1319] strict=0.464 lenient=0.472 0.1s/sample
+[150/1319] strict=0.493 lenient=0.500 0.2s/sample
+[175/1319] strict=0.503 lenient=0.509 0.1s/sample
+[200/1319] strict=0.495 lenient=0.500 0.2s/sample
+[225/1319] strict=0.520 lenient=0.524 0.1s/sample
+[250/1319] strict=0.524 lenient=0.528 0.1s/sample
+[275/1319] strict=0.535 lenient=0.538 0.2s/sample
+[300/1319] strict=0.530 lenient=0.533 0.1s/sample
+[325/1319] strict=0.523 lenient=0.526 0.2s/sample
+[350/1319] strict=0.531 lenient=0.534 0.1s/sample
+[375/1319] strict=0.520 lenient=0.523 0.1s/sample
+[400/1319] strict=0.517 lenient=0.520 0.2s/sample
+[425/1319] strict=0.499 lenient=0.501 0.1s/sample
+[450/1319] strict=0.504 lenient=0.507 0.2s/sample
+[475/1319] strict=0.514 lenient=0.516 0.1s/sample
+[500/1319] strict=0.522 lenient=0.524 0.1s/sample
+[525/1319] strict=0.524 lenient=0.526 0.1s/sample
+[550/1319] strict=0.522 lenient=0.524 0.1s/sample
+[575/1319] strict=0.523 lenient=0.525 0.1s/sample
+[600/1319] strict=0.520 lenient=0.522 0.1s/sample
+[625/1319] strict=0.520 lenient=0.522 0.1s/sample
+[650/1319] strict=0.518 lenient=0.520 0.1s/sample
+[675/1319] strict=0.524 lenient=0.526 0.1s/sample
+[700/1319] strict=0.523 lenient=0.524 0.1s/sample
+[725/1319] strict=0.524 lenient=0.526 0.1s/sample
+[750/1319] strict=0.528 lenient=0.529 0.1s/sample
+[775/1319] strict=0.529 lenient=0.530 0.1s/sample
+[800/1319] strict=0.524 lenient=0.525 0.1s/sample
+[825/1319] strict=0.522 lenient=0.524 0.1s/sample
+[850/1319] strict=0.521 lenient=0.522 0.1s/sample
+[875/1319] strict=0.523 lenient=0.525 0.1s/sample
+[900/1319] strict=0.530 lenient=0.531 0.1s/sample
+[925/1319] strict=0.535 lenient=0.536 0.1s/sample
+[950/1319] strict=0.532 lenient=0.533 0.1s/sample
+[975/1319] strict=0.529 lenient=0.530 0.1s/sample
+[1000/1319] strict=0.529 lenient=0.530 0.1s/sample
+[1025/1319] strict=0.529 lenient=0.530 0.1s/sample
+[1050/1319] strict=0.524 lenient=0.526 0.1s/sample
+[1075/1319] strict=0.524 lenient=0.526 0.1s/sample
+[1100/1319] strict=0.522 lenient=0.524 0.1s/sample
+[1125/1319] strict=0.522 lenient=0.524 0.1s/sample
+[1150/1319] strict=0.519 lenient=0.521 0.1s/sample
+[1175/1319] strict=0.520 lenient=0.522 0.1s/sample
+[1200/1319] strict=0.517 lenient=0.519 0.1s/sample
+[1225/1319] strict=0.519 lenient=0.522 0.1s/sample
+[1250/1319] strict=0.517 lenient=0.520 0.1s/sample
+[1275/1319] strict=0.516 lenient=0.519 0.1s/sample
+[1300/1319] strict=0.515 lenient=0.518 0.1s/sample
+[1319/1319] strict=0.515 lenient=0.518 0.1s/sample
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "runs/rft_lr3e-6_s0/adapter",
+  "n": 1319,
+  "max_tokens": 512,
+  "system_prompt": "Please reason step by step, and put your final answer within \\boxed{}.",
+  "batch_size": 64,
+  "strict_acc": 0.514783927217589,
+  "lenient_acc": 0.5178165276724791,
+  "format_rate": 0.9704321455648218,
+  "truncated_rate": 0.029567854435178165,
+  "mean_response_tokens": 303.17664897649735,
+  "wall_clock_s": 190.07605385780334
+}
+baseline: runs/base_batched
+other   : runs/rft_lr3e-6_s0/eval
+
+--- strict_correct ---
+problems            : 1319
+baseline accuracy   : 0.4769   (629/1319)
+other accuracy      : 0.5148   (679/1319)
+difference          : +3.79 points   95% CI [+1.74, +5.91]
+fixed / broken      : 125 problems fixed, 75 broken   (exact McNemar p = 0.0005)
+verdict             : significant at 5%
+
+--- lenient_correct ---
+problems            : 1319
+baseline accuracy   : 0.4845   (639/1319)
+other accuracy      : 0.5178   (683/1319)
+difference          : +3.34 points   95% CI [+1.29, +5.46]
+fixed / broken      : 120 problems fixed, 76 broken   (exact McNemar p = 0.0021)
+verdict             : significant at 5%
+
+saved -> runs/rft_lr3e-6_s0/eval/comparison.json
+baseline: runs/grpo_v2_p32_s0/eval
+other   : runs/rft_lr3e-6_s0/eval
+
+--- strict_correct ---
+problems            : 1319
+baseline accuracy   : 0.5322   (702/1319)
+other accuracy      : 0.5148   (679/1319)
+difference          : -1.74 points   95% CI [-4.17, +0.76]
+fixed / broken      : 124 problems fixed, 147 broken   (exact McNemar p = 0.1813)
+verdict             : NOT significant at 5%
+
+--- lenient_correct ---
+problems            : 1319
+baseline accuracy   : 0.5368   (708/1319)
+other accuracy      : 0.5178   (683/1319)
+difference          : -1.90 points   95% CI [-4.32, +0.61]
+fixed / broken      : 126 problems fixed, 151 broken   (exact McNemar p = 0.1492)
+verdict             : NOT significant at 5%
+
+saved -> runs/rft_lr3e-6_s0/eval/comparison.json

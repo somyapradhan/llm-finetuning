@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": null,
+  "n": 1319,
+  "max_tokens": 512,
+  "system_prompt": "Please reason step by step, and put your final answer within \\boxed{}.",
+  "batch_size": 64,
+  "strict_acc": 0.47687642153146326,
+  "lenient_acc": 0.4844579226686884,
+  "format_rate": 0.9461713419257013,
+  "truncated_rate": 0.043214556482183475,
+  "mean_response_tokens": 306.9340409401061,
+  "wall_clock_s": 108.47496008872986
+}

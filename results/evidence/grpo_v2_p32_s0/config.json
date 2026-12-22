@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "name": "grpo_v2_p32_s0",
+  "steps": 150,
+  "prompts_per_step": 32,
+  "group_size": 8,
+  "max_tokens": 512,
+  "temp": 0.8,
+  "lr": 3e-06,
+  "beta": 0.05,
+  "rank": 8,
+  "scale": 20.0,
+  "max_grad_norm": 1.0,
+  "reward": "correct",
+  "seed": 0,
+  "split_seed": 0,
+  "val_size": 500,
+  "eval_every": 25,
+  "eval_n": 500,
+  "save_every": 50,
+  "max_batch_seqs": 256
+}

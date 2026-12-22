@@ -1,0 +1,271 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2461.45it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 3444.41it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+trainable LoRA params: 4.40M
+  [eval step 0] val_acc=0.648 mean_tokens=295
+step 1/150 reward=0.643 len=304 trunc=0.05 zero_var=0.12 kl=0.0000 gnorm=0.82 | gen 21s train 37s
+step 2/150 reward=0.745 len=292 trunc=0.04 zero_var=0.22 kl=0.0007 gnorm=0.73 | gen 20s train 29s
+step 3/150 reward=0.656 len=305 trunc=0.05 zero_var=0.25 kl=0.0023 gnorm=0.68 | gen 21s train 29s
+step 4/150 reward=0.550 len=296 trunc=0.04 zero_var=0.38 kl=0.0044 gnorm=0.66 | gen 20s train 24s
+step 5/150 reward=0.513 len=321 trunc=0.05 zero_var=0.25 kl=0.0064 gnorm=0.69 | gen 21s train 30s
+step 6/150 reward=0.613 len=281 trunc=0.04 zero_var=0.31 kl=0.0086 gnorm=0.72 | gen 20s train 26s
+step 7/150 reward=0.624 len=297 trunc=0.07 zero_var=0.28 kl=0.0118 gnorm=0.78 | gen 20s train 26s
+step 8/150 reward=0.631 len=280 trunc=0.04 zero_var=0.31 kl=0.0135 gnorm=0.78 | gen 19s train 24s
+step 9/150 reward=0.663 len=295 trunc=0.04 zero_var=0.19 kl=0.0148 gnorm=0.83 | gen 20s train 30s
+step 10/150 reward=0.560 len=304 trunc=0.05 zero_var=0.28 kl=0.0157 gnorm=0.78 | gen 21s train 28s
+step 11/150 reward=0.537 len=312 trunc=0.05 zero_var=0.16 kl=0.0165 gnorm=0.82 | gen 21s train 32s
+step 12/150 reward=0.707 len=274 trunc=0.03 zero_var=0.31 kl=0.0164 gnorm=0.76 | gen 19s train 24s
+step 13/150 reward=0.486 len=299 trunc=0.05 zero_var=0.22 kl=0.0166 gnorm=0.78 | gen 20s train 29s
+step 14/150 reward=0.649 len=282 trunc=0.06 zero_var=0.34 kl=0.0206 gnorm=0.76 | gen 19s train 25s
+step 15/150 reward=0.796 len=289 trunc=0.03 zero_var=0.50 kl=0.0191 gnorm=0.67 | gen 20s train 20s
+step 16/150 reward=0.686 len=288 trunc=0.05 zero_var=0.31 kl=0.0180 gnorm=0.81 | gen 20s train 26s
+step 17/150 reward=0.595 len=299 trunc=0.05 zero_var=0.44 kl=0.0168 gnorm=0.65 | gen 20s train 23s
+step 18/150 reward=0.639 len=309 trunc=0.04 zero_var=0.25 kl=0.0188 gnorm=0.75 | gen 21s train 29s
+step 19/150 reward=0.725 len=303 trunc=0.04 zero_var=0.31 kl=0.0244 gnorm=0.82 | gen 21s train 28s
+step 20/150 reward=0.648 len=288 trunc=0.02 zero_var=0.31 kl=0.0195 gnorm=0.76 | gen 20s train 26s
+step 21/150 reward=0.731 len=304 trunc=0.06 zero_var=0.19 kl=0.0173 gnorm=0.82 | gen 21s train 30s
+step 22/150 reward=0.645 len=298 trunc=0.06 zero_var=0.25 kl=0.0174 gnorm=0.71 | gen 20s train 29s
+step 23/150 reward=0.691 len=313 trunc=0.06 zero_var=0.16 kl=0.0176 gnorm=0.78 | gen 21s train 34s
+step 24/150 reward=0.703 len=297 trunc=0.07 zero_var=0.19 kl=0.0193 gnorm=0.95 | gen 21s train 30s
+step 25/150 reward=0.644 len=296 trunc=0.02 zero_var=0.34 kl=0.0186 gnorm=0.73 | gen 20s train 25s
+  [eval step 25] val_acc=0.674 mean_tokens=300
+step 26/150 reward=0.752 len=277 trunc=0.01 zero_var=0.41 kl=0.0200 gnorm=0.73 | gen 20s train 21s
+step 27/150 reward=0.655 len=304 trunc=0.03 zero_var=0.41 kl=0.0172 gnorm=0.63 | gen 21s train 28s
+step 28/150 reward=0.793 len=285 trunc=0.02 zero_var=0.34 kl=0.0183 gnorm=0.69 | gen 20s train 25s
+step 29/150 reward=0.561 len=324 trunc=0.07 zero_var=0.19 kl=0.0174 gnorm=0.76 | gen 22s train 32s
+step 30/150 reward=0.677 len=286 trunc=0.02 zero_var=0.38 kl=0.0191 gnorm=0.69 | gen 20s train 23s
+step 31/150 reward=0.850 len=266 trunc=0.00 zero_var=0.44 kl=0.0208 gnorm=0.69 | gen 19s train 21s
+step 32/150 reward=0.726 len=279 trunc=0.02 zero_var=0.41 kl=0.0166 gnorm=0.68 | gen 19s train 22s
+step 33/150 reward=0.785 len=282 trunc=0.02 zero_var=0.47 kl=0.0178 gnorm=0.61 | gen 20s train 21s
+step 34/150 reward=0.721 len=282 trunc=0.04 zero_var=0.22 kl=0.0182 gnorm=0.74 | gen 19s train 28s
+step 35/150 reward=0.633 len=315 trunc=0.07 zero_var=0.34 kl=0.0179 gnorm=0.65 | gen 21s train 27s
+step 36/150 reward=0.649 len=293 trunc=0.02 zero_var=0.34 kl=0.0193 gnorm=0.65 | gen 20s train 25s
+step 37/150 reward=0.726 len=300 trunc=0.03 zero_var=0.41 kl=0.0193 gnorm=0.65 | gen 21s train 23s
+step 38/150 reward=0.548 len=313 trunc=0.05 zero_var=0.19 kl=0.0189 gnorm=0.74 | gen 22s train 31s
+step 39/150 reward=0.698 len=275 trunc=0.04 zero_var=0.41 kl=0.0184 gnorm=0.70 | gen 19s train 23s
+step 40/150 reward=0.759 len=275 trunc=0.01 zero_var=0.44 kl=0.0198 gnorm=0.67 | gen 19s train 20s
+step 41/150 reward=0.683 len=280 trunc=0.03 zero_var=0.16 kl=0.0208 gnorm=0.80 | gen 20s train 30s
+step 42/150 reward=0.759 len=288 trunc=0.05 zero_var=0.31 kl=0.0195 gnorm=0.72 | gen 20s train 27s
+step 43/150 reward=0.671 len=292 trunc=0.03 zero_var=0.31 kl=0.0227 gnorm=0.75 | gen 20s train 25s
+step 44/150 reward=0.732 len=268 trunc=0.01 zero_var=0.47 kl=0.0220 gnorm=0.69 | gen 19s train 19s
+step 45/150 reward=0.713 len=278 trunc=0.04 zero_var=0.44 kl=0.0262 gnorm=0.77 | gen 19s train 21s
+step 46/150 reward=0.634 len=309 trunc=0.10 zero_var=0.38 kl=0.0229 gnorm=0.70 | gen 21s train 24s
+step 47/150 reward=0.787 len=278 trunc=0.01 zero_var=0.34 kl=0.0239 gnorm=0.74 | gen 20s train 23s
+step 48/150 reward=0.733 len=277 trunc=0.04 zero_var=0.41 kl=0.0234 gnorm=0.65 | gen 19s train 23s
+step 49/150 reward=0.680 len=281 trunc=0.02 zero_var=0.38 kl=0.0204 gnorm=0.75 | gen 19s train 22s
+step 50/150 reward=0.684 len=287 trunc=0.02 zero_var=0.41 kl=0.0215 gnorm=0.73 | gen 20s train 22s
+  [eval step 50] val_acc=0.668 mean_tokens=282
+step 51/150 reward=0.711 len=275 trunc=0.03 zero_var=0.44 kl=0.0209 gnorm=0.61 | gen 20s train 23s
+step 52/150 reward=0.675 len=287 trunc=0.08 zero_var=0.34 kl=0.0224 gnorm=0.68 | gen 20s train 25s
+step 53/150 reward=0.720 len=285 trunc=0.05 zero_var=0.47 kl=0.0228 gnorm=0.68 | gen 20s train 21s
+step 54/150 reward=0.773 len=280 trunc=0.02 zero_var=0.31 kl=0.0225 gnorm=0.71 | gen 19s train 25s
+step 55/150 reward=0.640 len=300 trunc=0.05 zero_var=0.28 kl=0.0198 gnorm=0.67 | gen 21s train 28s
+step 56/150 reward=0.716 len=293 trunc=0.02 zero_var=0.28 kl=0.0182 gnorm=0.66 | gen 21s train 28s
+step 57/150 reward=0.746 len=288 trunc=0.02 zero_var=0.34 kl=0.0201 gnorm=0.64 | gen 20s train 25s
+step 58/150 reward=0.748 len=298 trunc=0.04 zero_var=0.22 kl=0.0236 gnorm=0.72 | gen 20s train 30s
+step 59/150 reward=0.757 len=281 trunc=0.03 zero_var=0.41 kl=0.0237 gnorm=0.71 | gen 19s train 22s
+step 60/150 reward=0.706 len=299 trunc=0.07 zero_var=0.34 kl=0.0202 gnorm=0.63 | gen 21s train 28s
+step 61/150 reward=0.675 len=293 trunc=0.03 zero_var=0.31 kl=0.0208 gnorm=0.67 | gen 20s train 27s
+step 62/150 reward=0.706 len=284 trunc=0.04 zero_var=0.31 kl=0.0220 gnorm=0.70 | gen 19s train 25s
+step 63/150 reward=0.677 len=296 trunc=0.04 zero_var=0.44 kl=0.0207 gnorm=0.59 | gen 20s train 21s
+step 64/150 reward=0.653 len=287 trunc=0.01 zero_var=0.31 kl=0.0239 gnorm=0.75 | gen 20s train 25s
+step 65/150 reward=0.700 len=291 trunc=0.05 zero_var=0.34 kl=0.0209 gnorm=0.69 | gen 20s train 25s
+step 66/150 reward=0.630 len=299 trunc=0.05 zero_var=0.28 kl=0.0203 gnorm=0.67 | gen 21s train 27s
+step 67/150 reward=0.641 len=293 trunc=0.06 zero_var=0.38 kl=0.0229 gnorm=0.67 | gen 20s train 24s
+step 68/150 reward=0.796 len=273 trunc=0.03 zero_var=0.44 kl=0.0239 gnorm=0.71 | gen 19s train 20s
+step 69/150 reward=0.734 len=289 trunc=0.02 zero_var=0.31 kl=0.0212 gnorm=0.65 | gen 20s train 25s
+step 70/150 reward=0.749 len=279 trunc=0.03 zero_var=0.38 kl=0.0218 gnorm=0.72 | gen 19s train 24s
+step 71/150 reward=0.631 len=310 trunc=0.08 zero_var=0.34 kl=0.0213 gnorm=0.66 | gen 21s train 27s
+step 72/150 reward=0.744 len=275 trunc=0.05 zero_var=0.28 kl=0.0285 gnorm=0.78 | gen 19s train 26s
+step 73/150 reward=0.855 len=262 trunc=0.02 zero_var=0.38 kl=0.0201 gnorm=0.73 | gen 18s train 22s
+step 74/150 reward=0.785 len=252 trunc=0.02 zero_var=0.34 kl=0.0206 gnorm=0.80 | gen 18s train 23s
+step 75/150 reward=0.703 len=290 trunc=0.02 zero_var=0.19 kl=0.0202 gnorm=0.73 | gen 20s train 30s
+  [eval step 75] val_acc=0.680 mean_tokens=288
+step 76/150 reward=0.636 len=288 trunc=0.02 zero_var=0.28 kl=0.0218 gnorm=0.73 | gen 20s train 29s
+step 77/150 reward=0.726 len=293 trunc=0.02 zero_var=0.34 kl=0.0217 gnorm=0.67 | gen 20s train 25s
+step 78/150 reward=0.715 len=290 trunc=0.01 zero_var=0.44 kl=0.0215 gnorm=0.66 | gen 20s train 20s
+step 79/150 reward=0.714 len=299 trunc=0.03 zero_var=0.31 kl=0.0192 gnorm=0.68 | gen 20s train 27s
+step 80/150 reward=0.795 len=276 trunc=0.05 zero_var=0.44 kl=0.0208 gnorm=0.70 | gen 19s train 20s
+step 81/150 reward=0.764 len=278 trunc=0.03 zero_var=0.47 kl=0.0214 gnorm=0.60 | gen 19s train 21s
+step 82/150 reward=0.708 len=287 trunc=0.01 zero_var=0.38 kl=0.0200 gnorm=0.69 | gen 20s train 23s
+step 83/150 reward=0.738 len=285 trunc=0.02 zero_var=0.44 kl=0.0197 gnorm=0.68 | gen 20s train 21s
+step 84/150 reward=0.714 len=282 trunc=0.03 zero_var=0.44 kl=0.0208 gnorm=0.67 | gen 19s train 21s
+step 85/150 reward=0.599 len=289 trunc=0.04 zero_var=0.25 kl=0.0235 gnorm=0.80 | gen 20s train 27s
+step 86/150 reward=0.634 len=313 trunc=0.04 zero_var=0.44 kl=0.0178 gnorm=0.58 | gen 21s train 22s
+step 87/150 reward=0.673 len=307 trunc=0.05 zero_var=0.16 kl=0.0204 gnorm=0.77 | gen 20s train 32s
+step 88/150 reward=0.736 len=297 trunc=0.05 zero_var=0.31 kl=0.0188 gnorm=0.68 | gen 20s train 26s
+step 89/150 reward=0.733 len=292 trunc=0.05 zero_var=0.41 kl=0.0186 gnorm=0.59 | gen 20s train 22s
+step 90/150 reward=0.766 len=284 trunc=0.02 zero_var=0.38 kl=0.0200 gnorm=0.65 | gen 19s train 22s
+step 91/150 reward=0.695 len=297 trunc=0.04 zero_var=0.31 kl=0.0197 gnorm=0.69 | gen 20s train 26s
+step 92/150 reward=0.646 len=311 trunc=0.05 zero_var=0.34 kl=0.0190 gnorm=0.64 | gen 21s train 27s
+step 93/150 reward=0.694 len=290 trunc=0.04 zero_var=0.28 kl=0.0188 gnorm=0.71 | gen 20s train 28s
+step 94/150 reward=0.725 len=288 trunc=0.03 zero_var=0.44 kl=0.0205 gnorm=0.60 | gen 20s train 22s
+step 95/150 reward=0.813 len=278 trunc=0.01 zero_var=0.47 kl=0.0219 gnorm=0.63 | gen 20s train 20s
+step 96/150 reward=0.764 len=272 trunc=0.04 zero_var=0.41 kl=0.0196 gnorm=0.68 | gen 19s train 22s
+step 97/150 reward=0.730 len=273 trunc=0.02 zero_var=0.44 kl=0.0196 gnorm=0.65 | gen 19s train 20s
+step 98/150 reward=0.677 len=305 trunc=0.05 zero_var=0.28 kl=0.0204 gnorm=0.68 | gen 21s train 28s
+step 99/150 reward=0.804 len=277 trunc=0.03 zero_var=0.34 kl=0.0233 gnorm=0.70 | gen 19s train 23s
+step 100/150 reward=0.750 len=281 trunc=0.01 zero_var=0.38 kl=0.0201 gnorm=0.65 | gen 20s train 24s
+  [eval step 100] val_acc=0.682 mean_tokens=286
+step 101/150 reward=0.787 len=269 trunc=0.00 zero_var=0.28 kl=0.0194 gnorm=0.70 | gen 19s train 27s
+step 102/150 reward=0.795 len=270 trunc=0.00 zero_var=0.44 kl=0.0206 gnorm=0.61 | gen 19s train 21s
+step 103/150 reward=0.657 len=289 trunc=0.02 zero_var=0.38 kl=0.0198 gnorm=0.67 | gen 20s train 23s
+step 104/150 reward=0.765 len=277 trunc=0.03 zero_var=0.47 kl=0.0210 gnorm=0.60 | gen 19s train 20s
+step 105/150 reward=0.723 len=272 trunc=0.03 zero_var=0.22 kl=0.0203 gnorm=0.78 | gen 19s train 27s
+step 106/150 reward=0.643 len=289 trunc=0.04 zero_var=0.34 kl=0.0191 gnorm=0.67 | gen 21s train 28s
+step 107/150 reward=0.679 len=287 trunc=0.02 zero_var=0.44 kl=0.0197 gnorm=0.66 | gen 21s train 23s
+step 108/150 reward=0.795 len=282 trunc=0.04 zero_var=0.34 kl=0.0199 gnorm=0.73 | gen 21s train 28s
+step 109/150 reward=0.663 len=282 trunc=0.02 zero_var=0.38 kl=0.0172 gnorm=0.67 | gen 21s train 23s
+step 110/150 reward=0.746 len=299 trunc=0.03 zero_var=0.31 kl=0.0181 gnorm=0.68 | gen 20s train 25s
+step 111/150 reward=0.727 len=294 trunc=0.02 zero_var=0.34 kl=0.0167 gnorm=0.64 | gen 20s train 24s
+step 112/150 reward=0.864 len=273 trunc=0.01 zero_var=0.41 kl=0.0188 gnorm=0.64 | gen 19s train 22s
+step 113/150 reward=0.606 len=328 trunc=0.06 zero_var=0.34 kl=0.0164 gnorm=0.60 | gen 22s train 27s
+step 114/150 reward=0.781 len=276 trunc=0.02 zero_var=0.53 kl=0.0165 gnorm=0.60 | gen 19s train 18s
+step 115/150 reward=0.668 len=302 trunc=0.02 zero_var=0.28 kl=0.0167 gnorm=0.69 | gen 21s train 27s
+step 116/150 reward=0.542 len=300 trunc=0.04 zero_var=0.28 kl=0.0196 gnorm=0.77 | gen 20s train 26s
+step 117/150 reward=0.797 len=272 trunc=0.02 zero_var=0.34 kl=0.0160 gnorm=0.73 | gen 19s train 23s
+step 118/150 reward=0.824 len=280 trunc=0.02 zero_var=0.47 kl=0.0167 gnorm=0.59 | gen 19s train 20s
+step 119/150 reward=0.735 len=289 trunc=0.02 zero_var=0.41 kl=0.0181 gnorm=0.69 | gen 20s train 21s
+step 120/150 reward=0.817 len=280 trunc=0.01 zero_var=0.44 kl=0.0184 gnorm=0.63 | gen 19s train 21s
+step 121/150 reward=0.903 len=264 trunc=0.02 zero_var=0.56 kl=0.0160 gnorm=0.61 | gen 19s train 15s
+step 122/150 reward=0.732 len=295 trunc=0.05 zero_var=0.28 kl=0.0187 gnorm=0.71 | gen 20s train 27s
+step 123/150 reward=0.714 len=296 trunc=0.04 zero_var=0.31 kl=0.0170 gnorm=0.62 | gen 20s train 26s
+step 124/150 reward=0.701 len=306 trunc=0.05 zero_var=0.31 kl=0.0189 gnorm=0.64 | gen 21s train 28s
+step 125/150 reward=0.798 len=292 trunc=0.02 zero_var=0.41 kl=0.0157 gnorm=0.64 | gen 20s train 22s
+  [eval step 125] val_acc=0.672 mean_tokens=293
+step 126/150 reward=0.697 len=302 trunc=0.04 zero_var=0.28 kl=0.0164 gnorm=0.66 | gen 21s train 28s
+step 127/150 reward=0.692 len=305 trunc=0.02 zero_var=0.34 kl=0.0180 gnorm=0.66 | gen 20s train 24s
+step 128/150 reward=0.672 len=312 trunc=0.07 zero_var=0.41 kl=0.0165 gnorm=0.61 | gen 21s train 24s
+step 129/150 reward=0.740 len=292 trunc=0.00 zero_var=0.50 kl=0.0156 gnorm=0.54 | gen 20s train 19s
+step 130/150 reward=0.610 len=314 trunc=0.06 zero_var=0.31 kl=0.0172 gnorm=0.68 | gen 21s train 27s
+step 131/150 reward=0.770 len=285 trunc=0.02 zero_var=0.38 kl=0.0168 gnorm=0.64 | gen 19s train 23s
+step 132/150 reward=0.734 len=297 trunc=0.03 zero_var=0.41 kl=0.0178 gnorm=0.61 | gen 20s train 23s
+step 133/150 reward=0.827 len=294 trunc=0.04 zero_var=0.44 kl=0.0147 gnorm=0.60 | gen 20s train 21s
+step 134/150 reward=0.652 len=288 trunc=0.03 zero_var=0.28 kl=0.0172 gnorm=0.72 | gen 20s train 26s
+step 135/150 reward=0.750 len=287 trunc=0.02 zero_var=0.34 kl=0.0156 gnorm=0.66 | gen 20s train 25s
+step 136/150 reward=0.773 len=279 trunc=0.03 zero_var=0.41 kl=0.0192 gnorm=0.63 | gen 19s train 22s
+step 137/150 reward=0.630 len=307 trunc=0.05 zero_var=0.31 kl=0.0164 gnorm=0.67 | gen 21s train 27s
+step 138/150 reward=0.736 len=292 trunc=0.05 zero_var=0.28 kl=0.0166 gnorm=0.77 | gen 20s train 27s
+step 139/150 reward=0.769 len=285 trunc=0.04 zero_var=0.50 kl=0.0160 gnorm=0.52 | gen 19s train 20s
+step 140/150 reward=0.745 len=284 trunc=0.04 zero_var=0.34 kl=0.0162 gnorm=0.66 | gen 20s train 26s
+step 141/150 reward=0.741 len=283 trunc=0.03 zero_var=0.34 kl=0.0154 gnorm=0.68 | gen 19s train 25s
+step 142/150 reward=0.655 len=294 trunc=0.04 zero_var=0.31 kl=0.0157 gnorm=0.73 | gen 20s train 26s
+step 143/150 reward=0.750 len=274 trunc=0.02 zero_var=0.47 kl=0.0158 gnorm=0.63 | gen 19s train 18s
+step 144/150 reward=0.763 len=281 trunc=0.01 zero_var=0.44 kl=0.0171 gnorm=0.63 | gen 19s train 20s
+step 145/150 reward=0.830 len=278 trunc=0.01 zero_var=0.44 kl=0.0175 gnorm=0.66 | gen 19s train 21s
+step 146/150 reward=0.751 len=276 trunc=0.01 zero_var=0.50 kl=0.0167 gnorm=0.59 | gen 19s train 18s
+step 147/150 reward=0.656 len=289 trunc=0.02 zero_var=0.34 kl=0.0150 gnorm=0.63 | gen 20s train 24s
+step 148/150 reward=0.680 len=301 trunc=0.05 zero_var=0.28 kl=0.0169 gnorm=0.72 | gen 20s train 28s
+step 149/150 reward=0.637 len=283 trunc=0.02 zero_var=0.31 kl=0.0168 gnorm=0.70 | gen 20s train 24s
+step 150/150 reward=0.654 len=312 trunc=0.05 zero_var=0.38 kl=0.0180 gnorm=0.62 | gen 21s train 24s
+  [eval step 150] val_acc=0.684 mean_tokens=284
+done in 123.4 min -> runs/abl_correct_format_s0/adapter
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2575.45it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[25/1319] strict=0.320 lenient=0.320 0.3s/sample
+[50/1319] strict=0.440 lenient=0.440 0.2s/sample
+[75/1319] strict=0.467 lenient=0.467 0.2s/sample
+[100/1319] strict=0.480 lenient=0.480 0.2s/sample
+[125/1319] strict=0.472 lenient=0.472 0.1s/sample
+[150/1319] strict=0.507 lenient=0.507 0.2s/sample
+[175/1319] strict=0.503 lenient=0.503 0.1s/sample
+[200/1319] strict=0.505 lenient=0.505 0.2s/sample
+[225/1319] strict=0.529 lenient=0.529 0.1s/sample
+[250/1319] strict=0.548 lenient=0.548 0.1s/sample
+[275/1319] strict=0.542 lenient=0.542 0.1s/sample
+[300/1319] strict=0.540 lenient=0.540 0.1s/sample
+[325/1319] strict=0.535 lenient=0.535 0.2s/sample
+[350/1319] strict=0.551 lenient=0.551 0.1s/sample
+[375/1319] strict=0.547 lenient=0.549 0.1s/sample
+[400/1319] strict=0.550 lenient=0.552 0.1s/sample
+[425/1319] strict=0.534 lenient=0.536 0.1s/sample
+[450/1319] strict=0.536 lenient=0.538 0.1s/sample
+[475/1319] strict=0.541 lenient=0.543 0.1s/sample
+[500/1319] strict=0.546 lenient=0.548 0.1s/sample
+[525/1319] strict=0.550 lenient=0.552 0.1s/sample
+[550/1319] strict=0.544 lenient=0.545 0.1s/sample
+[575/1319] strict=0.548 lenient=0.550 0.1s/sample
+[600/1319] strict=0.542 lenient=0.543 0.1s/sample
+[625/1319] strict=0.539 lenient=0.541 0.1s/sample
+[650/1319] strict=0.540 lenient=0.542 0.1s/sample
+[675/1319] strict=0.541 lenient=0.542 0.1s/sample
+[700/1319] strict=0.541 lenient=0.543 0.1s/sample
+[725/1319] strict=0.541 lenient=0.542 0.1s/sample
+[750/1319] strict=0.540 lenient=0.541 0.1s/sample
+[775/1319] strict=0.539 lenient=0.541 0.1s/sample
+[800/1319] strict=0.537 lenient=0.539 0.1s/sample
+[825/1319] strict=0.537 lenient=0.539 0.1s/sample
+[850/1319] strict=0.534 lenient=0.536 0.1s/sample
+[875/1319] strict=0.537 lenient=0.539 0.1s/sample
+[900/1319] strict=0.542 lenient=0.544 0.1s/sample
+[925/1319] strict=0.544 lenient=0.546 0.1s/sample
+[950/1319] strict=0.541 lenient=0.543 0.1s/sample
+[975/1319] strict=0.537 lenient=0.539 0.1s/sample
+[1000/1319] strict=0.536 lenient=0.538 0.1s/sample
+[1025/1319] strict=0.536 lenient=0.538 0.1s/sample
+[1050/1319] strict=0.532 lenient=0.534 0.1s/sample
+[1075/1319] strict=0.533 lenient=0.535 0.1s/sample
+[1100/1319] strict=0.534 lenient=0.535 0.1s/sample
+[1125/1319] strict=0.534 lenient=0.536 0.1s/sample
+[1150/1319] strict=0.530 lenient=0.532 0.1s/sample
+[1175/1319] strict=0.531 lenient=0.533 0.1s/sample
+[1200/1319] strict=0.527 lenient=0.529 0.1s/sample
+[1225/1319] strict=0.530 lenient=0.531 0.1s/sample
+[1250/1319] strict=0.528 lenient=0.530 0.1s/sample
+[1275/1319] strict=0.529 lenient=0.530 0.1s/sample
+[1300/1319] strict=0.528 lenient=0.530 0.1s/sample
+[1319/1319] strict=0.528 lenient=0.530 0.1s/sample
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "runs/abl_correct_format_s0/adapter",
+  "n": 1319,
+  "max_tokens": 512,
+  "system_prompt": "Please reason step by step, and put your final answer within \\boxed{}.",
+  "batch_size": 64,
+  "strict_acc": 0.5284306292645944,
+  "lenient_acc": 0.5299469294920395,
+  "format_rate": 0.974981046247157,
+  "truncated_rate": 0.025018953752843062,
+  "mean_response_tokens": 292.5223654283548,
+  "wall_clock_s": 181.2409918308258
+}
+baseline: runs/base_batched
+other   : runs/abl_correct_format_s0/eval
+
+--- strict_correct ---
+problems            : 1319
+baseline accuracy   : 0.4769   (629/1319)
+other accuracy      : 0.5284   (697/1319)
+difference          : +5.16 points   95% CI [+2.81, +7.51]
+fixed / broken      : 160 problems fixed, 92 broken   (exact McNemar p = 0.0000)
+verdict             : significant at 5%
+
+--- lenient_correct ---
+problems            : 1319
+baseline accuracy   : 0.4845   (639/1319)
+other accuracy      : 0.5299   (699/1319)
+difference          : +4.55 points   95% CI [+2.20, +6.82]
+fixed / broken      : 155 problems fixed, 95 broken   (exact McNemar p = 0.0002)
+verdict             : significant at 5%
+
+saved -> runs/abl_correct_format_s0/eval/comparison.json
+baseline: runs/grpo_v2_p32_s0/eval
+other   : runs/abl_correct_format_s0/eval
+
+--- strict_correct ---
+problems            : 1319
+baseline accuracy   : 0.5322   (702/1319)
+other accuracy      : 0.5284   (697/1319)
+difference          : -0.38 points   95% CI [-2.81, +2.05]
+fixed / broken      : 134 problems fixed, 139 broken   (exact McNemar p = 0.8088)
+verdict             : NOT significant at 5%
+
+--- lenient_correct ---
+problems            : 1319
+baseline accuracy   : 0.5368   (708/1319)
+other accuracy      : 0.5299   (699/1319)
+difference          : -0.68 points   95% CI [-3.11, +1.82]
+fixed / broken      : 132 problems fixed, 141 broken   (exact McNemar p = 0.6283)
+verdict             : NOT significant at 5%
+
+saved -> runs/abl_correct_format_s0/eval/comparison.json
