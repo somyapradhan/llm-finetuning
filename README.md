@@ -1,4 +1,4 @@
-# GRPO fine-tuning of a small LLM on a laptop
+# LLM Post-Training: GRPO Optimisation for Mathematical Reasoning
  
 This project fine-tunes Qwen2.5-0.5B-Instruct on grade-school math (GSM8K) with GRPO, a
 reinforcement learning method. The training loop is written from scratch on top of MLX and
