@@ -94,6 +94,5 @@ python scripts/results_report.py                                                
 ```
  
 The code is in `src/rlft/` and the command-line scripts are in `scripts/`. `docs/` holds the baseline
-evaluation notes. The experiments were run before the code was reorganised into this layout (git tag
-`pre-refactor`); the reorganised code was checked to give identical outputs.
+evaluation notes.
  
